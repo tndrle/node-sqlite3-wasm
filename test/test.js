@@ -2,9 +2,14 @@
 
 const { Database } = require("../dist/node-sqlite3-wasm.js");
 const assert = require("node:assert/strict");
-const { describe, it, beforeEach, afterEach, before, after } = require(
-  'node:test'
-);
+const {
+  describe,
+  it,
+  beforeEach,
+  afterEach,
+  before,
+  after,
+} = require("node:test");
 const fs = require("node:fs");
 
 function open() {
@@ -147,22 +152,22 @@ describe("Query basic values", () => {
     assert.strictEqual(db.get("SELECT 5 AS x").x, 5);
     assert.strictEqual(
       db.get(`SELECT ${Number.MIN_SAFE_INTEGER} AS x`).x,
-      Number.MIN_SAFE_INTEGER
+      Number.MIN_SAFE_INTEGER,
     );
     assert.strictEqual(
       db.get(`SELECT ${Number.MAX_SAFE_INTEGER} AS x`).x,
-      Number.MAX_SAFE_INTEGER
+      Number.MAX_SAFE_INTEGER,
     );
   });
 
   it("bigint", () => {
     assert.strictEqual(
       db.get(`SELECT (${Number.MIN_SAFE_INTEGER} - 1) AS x`).x,
-      BigInt(Number.MIN_SAFE_INTEGER) - 1n
+      BigInt(Number.MIN_SAFE_INTEGER) - 1n,
     );
     assert.strictEqual(
       db.get(`SELECT (${Number.MAX_SAFE_INTEGER} + 1) AS x`).x,
-      BigInt(Number.MAX_SAFE_INTEGER) + 1n
+      BigInt(Number.MAX_SAFE_INTEGER) + 1n,
     );
 
     const expected = BigInt(Number.MAX_SAFE_INTEGER) + 2n;
@@ -179,10 +184,7 @@ describe("Query basic values", () => {
   });
 
   it("BLOB", () => {
-    assert.deepEqual(
-      db.get("SELECT zeroblob(2) AS x").x,
-      new Uint8Array(2)
-    );
+    assert.deepEqual(db.get("SELECT zeroblob(2) AS x").x, new Uint8Array(2));
   });
 
   it("BLOB too big", () => {
@@ -274,28 +276,28 @@ describe("Insert values - placeholders", () => {
   it("@ placeholder", () => {
     assert.strictEqual(
       db.run("INSERT INTO a VALUES(@a, @b)", { "@a": 1, "@b": 2 }).changes,
-      1
+      1,
     );
   });
 
   it(": placeholder", () => {
     assert.strictEqual(
       db.run("INSERT INTO a VALUES(:a, :b)", { ":a": 1, ":b": 2 }).changes,
-      1
+      1,
     );
   });
 
   it("$ placeholder", () => {
     assert.strictEqual(
       db.run("INSERT INTO a VALUES($a, $b)", { $a: 1, $b: 2 }).changes,
-      1
+      1,
     );
   });
 
   it("mixed placeholders", () => {
     assert.strictEqual(
       db.run("INSERT INTO a VALUES(@a, :b)", { "@a": 1, ":b": 2 }).changes,
-      1
+      1,
     );
   });
 
@@ -305,7 +307,7 @@ describe("Insert values - placeholders", () => {
       {
         name: "SQLite3Error",
         message: 'Unknown binding parameter: ":a"',
-      }
+      },
     );
   });
 });
@@ -323,70 +325,46 @@ describe("Insert values - types", () => {
   });
 
   it("insert object", () => {
-    assert.throws(
-      () => db.run("INSERT INTO a (w) VALUES (?)", [{ a: 1 }]),
-      {
-        name: "SQLite3Error",
-        message: 'Unsupported type for binding: "object"',
-      }
-    );
+    assert.throws(() => db.run("INSERT INTO a (w) VALUES (?)", [{ a: 1 }]), {
+      name: "SQLite3Error",
+      message: 'Unsupported type for binding: "object"',
+    });
   });
 
   it("insert undefined", () => {
-    assert.throws(
-      () => db.run("INSERT INTO a (x) VALUES (?)", [undefined]),
-      {
-        name: "SQLite3Error",
-        message: 'Unsupported type for binding: "undefined"',
-      }
-    );
+    assert.throws(() => db.run("INSERT INTO a (x) VALUES (?)", [undefined]), {
+      name: "SQLite3Error",
+      message: 'Unsupported type for binding: "undefined"',
+    });
   });
 
   it("insert null", () => {
-    assert.strictEqual(
-      db.run("INSERT INTO a (x) VALUES (?)", null).changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (x) VALUES (?)", null).changes, 1);
   });
 
   it("insert boolean", () => {
-    assert.strictEqual(
-      db.run("INSERT INTO a (x) VALUES (?)", true).changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (x) VALUES (?)", true).changes, 1);
     assert.strictEqual(
       db.run("INSERT INTO a (x) VALUES (?)", false).changes,
-      1
+      1,
     );
   });
 
   it("insert number", () => {
-    assert.strictEqual(
-      db.run("INSERT INTO a (x) VALUES (?)", 1).changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (x) VALUES (?)", 1).changes, 1);
     assert.strictEqual(
       db.run("INSERT INTO a (x) VALUES (?)", 2147483648).changes,
-      1
+      1,
     );
-    assert.strictEqual(
-      db.run("INSERT INTO a (y) VALUES (?)", 1.2).changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (y) VALUES (?)", 1.2).changes, 1);
   });
 
   it("insert bigint", () => {
-    assert.strictEqual(
-      db.run("INSERT INTO a (x) VALUES (?)", 1n).changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (x) VALUES (?)", 1n).changes, 1);
   });
 
   it("insert text", () => {
-    assert.strictEqual(
-      db.run("INSERT INTO a (z) VALUES (?)", "a").changes,
-      1
-    );
+    assert.strictEqual(db.run("INSERT INTO a (z) VALUES (?)", "a").changes, 1);
   });
 
   it("insert BLOB as single parameter", () => {
@@ -395,14 +373,14 @@ describe("Insert values - types", () => {
       {
         name: "SQLite3Error",
         message: 'Unknown binding parameter: "0"',
-      }
+      },
     );
   });
 
   it("insert BLOB", () => {
     assert.strictEqual(
       db.run("INSERT INTO a (w) VALUES (?)", [new Uint8Array(1)]).changes,
-      1
+      1,
     );
   });
 });
@@ -457,17 +435,15 @@ describe("Query values", () => {
   });
 
   it("query expanded", () => {
-    assert.deepEqual(
-      db.get("SELECT * FROM a", undefined, { expand: true }),
-      { a: { x: "x", y: "y" } }
-    );
+    assert.deepEqual(db.get("SELECT * FROM a", undefined, { expand: true }), {
+      a: { x: "x", y: "y" },
+    });
   });
 
   it("expression and expand -> $", () => {
-    assert.deepEqual(
-      db.get("SELECT sin(0)", undefined, { expand: true }),
-      { $: { "sin(0)": 0 } }
-    );
+    assert.deepEqual(db.get("SELECT sin(0)", undefined, { expand: true }), {
+      $: { "sin(0)": 0 },
+    });
   });
 
   it("query BLOB", () => {
@@ -581,7 +557,7 @@ describe("User-defined functions", () => {
           a: 0,
         };
       },
-      { deterministic: true }
+      { deterministic: true },
     );
   });
 
@@ -604,37 +580,34 @@ describe("User-defined functions", () => {
     assert.strictEqual(db.get("SELECT identity(1.2) AS r").r, 1.2);
     assert.strictEqual(
       db.get("SELECT identity(?) AS r", Number.MAX_SAFE_INTEGER + 1).r,
-      Number.MAX_SAFE_INTEGER + 1
+      Number.MAX_SAFE_INTEGER + 1,
     );
     assert.strictEqual(
       db.get("SELECT identity(10000000000) AS r").r,
-      10000000000
+      10000000000,
     );
   });
 
   it("identity function - bigint", () => {
     assert.strictEqual(db.get("SELECT identity(?) AS r", 1n).r, 1);
     assert.strictEqual(
-      db.get(
-        "SELECT identity(?) AS r",
-        BigInt(Number.MAX_SAFE_INTEGER) + 1n
-      ).r,
-      BigInt(Number.MAX_SAFE_INTEGER) + 1n
+      db.get("SELECT identity(?) AS r", BigInt(Number.MAX_SAFE_INTEGER) + 1n).r,
+      BigInt(Number.MAX_SAFE_INTEGER) + 1n,
     );
     assert.strictEqual(
       db.get("SELECT identity(100000000000000000) AS r").r,
-      100000000000000000n
+      100000000000000000n,
     );
   });
 
   it("identity function - BLOB", () => {
     assert.deepEqual(
       db.get("SELECT identity(?) AS r", [new Uint8Array([1, 2, 3])]).r,
-      new Uint8Array([1, 2, 3])
+      new Uint8Array([1, 2, 3]),
     );
     assert.deepEqual(
       db.get("SELECT identity(?) AS r", [new Uint8Array([])]).r,
-      new Uint8Array([])
+      new Uint8Array([]),
     );
   });
 
@@ -768,10 +741,7 @@ describe("Large BLOBs and strings", () => {
   });
 
   it("function", () => {
-    assert.strictEqual(
-      db.get("SELECT identity(?) AS r", str).r,
-      str
-    );
+    assert.strictEqual(db.get("SELECT identity(?) AS r", str).r, str);
   });
 
   it("exec", () => {

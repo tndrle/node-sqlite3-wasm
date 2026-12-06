@@ -49,7 +49,7 @@ addToLibrary({
         HEAPU8.subarray(buffer, buffer + bytes),
         0,
         bytes,
-        _safeInt(offset)
+        _safeInt(offset),
       );
       return bytesWritten != bytes ? SQLITE_IOERR_WRITE : SQLITE_OK;
     } catch {

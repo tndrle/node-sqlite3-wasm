@@ -208,19 +208,19 @@ function setFunctionResult(cx, result) {
             cx,
             tempPtr,
             BigInt(result.byteLength),
-            SQLITE_TRANSIENT
+            SQLITE_TRANSIENT,
           );
         }
         _free(tempPtr);
       } else {
         throw new SQLite3Error(
-          `Unsupported type for function result: "${typeof result}"`
+          `Unsupported type for function result: "${typeof result}"`,
         );
       }
       break;
     default:
       throw new SQLite3Error(
-        `Unsupported type for function result: "${typeof result}"`
+        `Unsupported type for function result: "${typeof result}"`,
       );
   }
 }
@@ -297,8 +297,8 @@ class Database {
         funcPtr,
         NULL,
         NULL,
-        NULL
-      )
+        NULL,
+      ),
     );
     return this;
   }
@@ -432,7 +432,7 @@ class Statement {
   _bind(values) {
     if (!this._reset()) {
       throw new SQLite3Error(
-        "Could not reset statement prior to binding new values"
+        "Could not reset statement prior to binding new values",
       );
     }
     if (Array.isArray(values)) {
@@ -530,7 +530,7 @@ class Statement {
           position,
           tempPtr,
           -1,
-          SQLITE_TRANSIENT
+          SQLITE_TRANSIENT,
         );
         _free(tempPtr);
         break;
@@ -562,7 +562,7 @@ class Statement {
               position,
               tempPtr,
               value.byteLength,
-              SQLITE_TRANSIENT
+              SQLITE_TRANSIENT,
             );
           } else {
             ret = sqlite3.bind_blob64(
@@ -570,19 +570,19 @@ class Statement {
               position,
               tempPtr,
               BigInt(value.byteLength),
-              SQLITE_TRANSIENT
+              SQLITE_TRANSIENT,
             );
           }
           _free(tempPtr);
         } else {
           throw new SQLite3Error(
-            `Unsupported type for binding: "${typeof value}"`
+            `Unsupported type for binding: "${typeof value}"`,
           );
         }
         break;
       default:
         throw new SQLite3Error(
-          `Unsupported type for binding: "${typeof value}"`
+          `Unsupported type for binding: "${typeof value}"`,
         );
     }
     if (ret !== SQLITE_OK) this._db._handleError(ret);
