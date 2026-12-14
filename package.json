@@ -31,15 +31,12 @@
   "scripts": {
     "_docker": "docker run --rm -v $(pwd):$(pwd) -w $(pwd) -u $(id -u):$(id -g) emscripten/emsdk:7.0.4",
     "test": "node --test",
-    "test:coverage": "c8 -r html node --test",
+    "test:coverage": "node --experimental-test-coverage --test",
     "build:dist": "npm run _docker make",
     "build:coverage": "npm run _docker make coverage",
     "build:doc": "npm run _docker python3 doc/create_readme.py",
     "build": "npm run build:dist && npm run build:doc",
     "clean:build": "rm -rf build dist",
     "clean": "rm -rf build dist sqlite-src"
-  },
-  "devDependencies": {
-    "c8": "^11.0.0"
   }
 }

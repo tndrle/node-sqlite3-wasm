@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-/* c8 ignore stop */
+/* node:coverage enable */
 
 "use strict";
 
@@ -73,4 +73,4 @@ function _safeInt(bigInt) {
   return Number(bigInt);
 }
 
-/* c8 ignore start */
+/* node:coverage disable */

@@ -23,7 +23,7 @@
 // Parts of this file are taken from sql.js (https://github.com/sql-js/sql.js/),
 // which is MIT licensed.
 
-/* c8 ignore stop */
+/* node:coverage enable */
 
 "use strict";
 
@@ -597,4 +597,4 @@ class Statement {
 Module.Database = Database;
 Module.SQLite3Error = SQLite3Error;
 
-/* c8 ignore start */
+/* node:coverage disable */

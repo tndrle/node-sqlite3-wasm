@@ -24,7 +24,7 @@
 
 addToLibrary({
   nodejsAccess: function (vfs, filePath, flags, outResult) {
-    /* c8 ignore stop */
+    /* node:coverage enable */
     let aflags = fs.constants.F_OK;
     if (flags == SQLITE_ACCESS_READWRITE)
       aflags = fs.constants.R_OK | fs.constants.W_OK;
@@ -188,6 +188,6 @@ addToLibrary({
     } catch {
       return -1;
     }
-    /* c8 ignore start */
+    /* node:coverage disable */
   },
 });
