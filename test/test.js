@@ -744,11 +744,11 @@ describe("FTS3", () => {
   it("enhanced query syntax", () => {
     assert.deepEqual(
       db.all("SELECT a FROM t WHERE t MATCH '(another OR nothing) NOT second'"),
-      [{ a: "this is a test" }, { a: "nothing" }]
+      [{ a: "this is a test" }, { a: "nothing" }],
     );
     assert.deepEqual(
       db.all("SELECT a FROM t WHERE t MATCH 'test AND nothing'"),
-      [{ a: "second test" }]
+      [{ a: "second test" }],
     );
   });
 });
@@ -785,7 +785,7 @@ describe("FTS4", () => {
   it("offsets", () => {
     assert.deepEqual(
       db.get("SELECT offsets(t) AS o FROM t WHERE t MATCH 'second'"),
-      { o: "0 0 0 6" }
+      { o: "0 0 0 6" },
     );
   });
 
@@ -794,12 +794,12 @@ describe("FTS4", () => {
     assert.deepEqual(
       db.all(
         `SELECT term, documents, occurrences FROM terms
-         WHERE col = '*' AND term IN ('nothing', 'test') ORDER BY term`
+         WHERE col = '*' AND term IN ('nothing', 'test') ORDER BY term`,
       ),
       [
         { term: "nothing", documents: 2, occurrences: 2 },
         { term: "test", documents: 2, occurrences: 3 },
-      ]
+      ],
     );
   });
 
@@ -812,7 +812,7 @@ describe("FTS4", () => {
     db.exec("INSERT INTO ext (ext) VALUES ('rebuild')");
     assert.deepEqual(
       db.all("SELECT docid, body FROM ext WHERE ext MATCH 'lazy'"),
-      [{ docid: 2, body: "the lazy dog" }]
+      [{ docid: 2, body: "the lazy dog" }],
     );
   });
 
@@ -821,10 +821,9 @@ describe("FTS4", () => {
     db.exec(`INSERT INTO cl (docid, body) VALUES
       (10, 'the quick brown fox'),
       (20, 'the lazy dog')`);
-    assert.deepEqual(
-      db.all("SELECT docid FROM cl WHERE cl MATCH 'quick'"),
-      [{ docid: 10 }]
-    );
+    assert.deepEqual(db.all("SELECT docid FROM cl WHERE cl MATCH 'quick'"), [
+      { docid: 10 },
+    ]);
   });
 });
 
@@ -847,9 +846,9 @@ describe("R*Tree", () => {
   it("query", () => {
     assert.deepEqual(
       db.all(
-        "SELECT id FROM r WHERE maxX >= 8 AND minX <= 12 AND maxY >= 8 AND minY <= 12 ORDER BY id"
+        "SELECT id FROM r WHERE maxX >= 8 AND minX <= 12 AND maxY >= 8 AND minY <= 12 ORDER BY id",
       ),
-      [{ id: 1 }, { id: 2 }]
+      [{ id: 1 }, { id: 2 }],
     );
   });
 });
@@ -875,25 +874,25 @@ describe("Geopoly", () => {
       [
         { name: "large", area: 100 },
         { name: "small", area: 4 },
-      ]
+      ],
     );
   });
 
   it("contains point", () => {
     assert.deepEqual(
       db.all(
-        "SELECT name FROM g WHERE geopoly_contains_point(_shape, 5, 5) ORDER BY name"
+        "SELECT name FROM g WHERE geopoly_contains_point(_shape, 5, 5) ORDER BY name",
       ),
-      [{ name: "large" }]
+      [{ name: "large" }],
     );
   });
 
   it("overlap", () => {
     assert.deepEqual(
       db.all(
-        "SELECT name FROM g WHERE geopoly_overlap(_shape, '[[1,1],[3,1],[3,3],[1,3],[1,1]]') ORDER BY name"
+        "SELECT name FROM g WHERE geopoly_overlap(_shape, '[[1,1],[3,1],[3,3],[1,3],[1,1]]') ORDER BY name",
       ),
-      [{ name: "large" }, { name: "small" }]
+      [{ name: "large" }, { name: "small" }],
     );
   });
 });
