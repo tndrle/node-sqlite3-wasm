@@ -73,9 +73,8 @@ $(EXPORTED_FUNCS_JSON): src/api.js
 	mkdir -p build
 	echo '[' > $@
 	perl -p0e 's/.*signatures = \{\n(.+?)\s*\}.*/\1/smg' src/api.js | \
-		perl -pe 's/\s*(.+):.*/"_sqlite3_\1"/' | \
-		paste -sd "," - >> $@
-	echo ',"_malloc","_free"]' >> $@
+		perl -pe 's/\s*(.+):.*/"_sqlite3_\1",/' >> $@
+	echo '"_malloc","_free"]' >> $@
 
 .PHONY: download
 download: $(SQLITE_SRC_FILES)
