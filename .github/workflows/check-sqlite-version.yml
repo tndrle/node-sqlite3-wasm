@@ -9,18 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
-          import re, os
-          from urllib.request import urlopen
-          with open('Makefile') as file:
-            current_ver = re.search(r'amalgamation-(\d+)\.zip', file.read())[1]
-          with urlopen('https://www.sqlite.org/download.html') as req:
-            url, new_ver, hash = re.search(
-              r'^PRODUCT,[\d.]+,(.+?-amalgamation-(\d+)\.zip),\d+,([a-f\d]+),?',
-              req.read().decode('utf-8'),
-              re.M
-            ).groups()
-          if current_ver != new_ver:
-            os.system(f'gh workflow run create-pr-new-sqlite.yml -f url="{url}" -f hash="{hash}"')
-        shell: python
+          IFS=, read -r _ _ url _ hash < <(
+            curl -fsSL https://www.sqlite.org/download.html | grep '^PRODUCT,.*-amalgamation-'
+          )
+          if ! grep -q $url Makefile; then
+            gh workflow run create-pr-new-sqlite.yml -f url="$url" -f hash="$hash"
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # for GitHub CLI
